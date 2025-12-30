@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controller Test - Xbox Cloud Gaming</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d6b0d 100%);
+            color: white;
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #107C10;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .controller-count {
+            font-size: 1.5rem;
+            color: #107C10;
+            font-weight: 600;
+        }
+
+        .test-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        button {
+            background: #107C10;
+            border: none;
+            color: white;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #0d6b0d;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .info {
+            background: rgba(16, 124, 16, 0.1);
+            border: 1px solid rgba(16, 124, 16, 0.3);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .controller-list {
+            margin-top: 20px;
+        }
+
+        .controller-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .log {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .log-entry {
+            margin: 5px 0;
+            color: #b3b3b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎮 Controller Test</h1>
+        <p>Test your Xbox controller vibration and input</p>
+
+        <div class="status">
+            <div>Controllers Connected: <span class="controller-count" id="controllerCount">0</span></div>
+            <div id="controllerList" class="controller-list"></div>
+        </div>
+
+        <div class="info">
+            <strong>Instructions:</strong>
+            <ol>
+                <li>Connect an Xbox controller via USB or Bluetooth</li>
+                <li>Press any button on the controller to activate it</li>
+                <li>Click the test buttons below to feel different vibration patterns</li>
+            </ol>
+        </div>
+
+        <div class="test-buttons">
+            <button onclick="testShortVibration()">Short Pulse</button>
+            <button onclick="testMediumVibration()">Medium Rumble</button>
+            <button onclick="testLongVibration()">Long Rumble</button>
+            <button onclick="testPulsePattern()">Pulse Pattern</button>
+            <button onclick="testWeakOnly()">Weak Motor Only</button>
+            <button onclick="testStrongOnly()">Strong Motor Only</button>
+            <button onclick="testWavePattern()">Wave Pattern</button>
+            <button onclick="stopAllVibration()">Stop All</button>
+        </div>
+
+        <div class="info">
+            <strong>Activity Log:</strong>
+            <div class="log" id="activityLog"></div>
+        </div>
+    </div>
+
+    <script src="controller.js"></script>
+    <script>
+        // Update controller count display
+        function updateDisplay() {
+            const count = window.controllerManager?.getControllerCount() || 0;
+            document.getElementById('controllerCount').textContent = count;
+
+            const listEl = document.getElementById('controllerList');
+            if (count > 0) {
+                const controllers = window.controllerManager.controllers;
+                listEl.innerHTML = Object.values(controllers).map((gamepad, index) => `
+                    <div class="controller-item">
+                        <strong>Controller ${index + 1}:</strong> ${gamepad.id}
+                        <br><small>Buttons: ${gamepad.buttons.length} | Axes: ${gamepad.axes.length}</small>
+                    </div>
+                `).join('');
+            } else {
+                listEl.innerHTML = '<p style="color: #b3b3b3;">No controllers connected</p>';
+            }
+        }
+
+        // Log activity
+        function log(message) {
+            const logEl = document.getElementById('activityLog');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            const timestamp = new Date().toLocaleTimeString();
+            entry.textContent = `[${timestamp}] ${message}`;
+            logEl.insertBefore(entry, logEl.firstChild);
+
+            // Keep only last 20 entries
+            while (logEl.children.length > 20) {
+                logEl.removeChild(logEl.lastChild);
+            }
+        }
+
+        // Test functions
+        function testShortVibration() {
+            log('Testing short pulse vibration...');
+            Object.keys(window.controllerManager.controllers).forEach(index => {
+                window.controllerManager.vibrate(parseInt(index), 100, 0.3, 0.3);
+            });
+        }
+
+        function testMediumVibration() {
+            log('Testing medium rumble...');
+            Object.keys(window.controllerManager.controllers).forEach(index => {
+                window.controllerManager.vibrate(parseInt(index), 300, 0.5, 0.5);
+            });
+        }
+
+        function testLongVibration() {
+            log('Testing long rumble...');
+            Object.keys(window.controllerManager.controllers).forEach(index => {
+                window.controllerManager.vibrate(parseInt(index), 1000, 0.7, 0.7);
+            });
+        }
+
+        function testPulsePattern() {
+            log('Testing pulse pattern (3 pulses)...');
+            Object.keys(window.controllerManager.controllers).forEach(index => {
+                window.controllerManager.pulseVibration(parseInt(index), 3, 80, 120);
+            });
+        }
+
+        function testWeakOnly() {
+            log('Testing weak motor only...');
+            Object.keys(window.controllerManager.controllers).forEach(index => {
+                window.controllerManager.vibrate(parseInt(index), 500, 0.8, 0);
+            });
+        }
+
+        function testStrongOnly() {
+            log('Testing strong motor only...');
+            Object.keys(window.controllerManager.controllers).forEach(index => {
+                window.controllerManager.vibrate(parseInt(index), 500, 0, 0.8);
+            });
+        }
+
+        async function testWavePattern() {
+            log('Testing wave pattern...');
+            for (let i = 0; i < 5; i++) {
+                const intensity = (i % 2 === 0) ? 0.3 : 0.7;
+                Object.keys(window.controllerManager.controllers).forEach(index => {
+                    window.controllerManager.vibrate(parseInt(index), 150, intensity, intensity);
+                });
+                await new Promise(resolve => setTimeout(resolve, 200));
+            }
+        }
+
+        function stopAllVibration() {
+            log('Stopping all vibration...');
+            Object.keys(window.controllerManager.controllers).forEach(index => {
+                window.controllerManager.stopVibration(parseInt(index));
+            });
+        }
+
+        // Listen for controller events
+        window.addEventListener('gamepadconnected', (e) => {
+            log(`Controller connected: ${e.gamepad.id}`);
+            updateDisplay();
+        });
+
+        window.addEventListener('gamepaddisconnected', (e) => {
+            log(`Controller disconnected: ${e.gamepad.id}`);
+            updateDisplay();
+        });
+
+        // Listen for button presses
+        window.addEventListener('controllerbutton', (e) => {
+            const buttonNames = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'LS', 'RS', 'Up', 'Down', 'Left', 'Right', 'Xbox'];
+            const buttonName = buttonNames[e.detail.buttonIndex] || `Button ${e.detail.buttonIndex}`;
+            log(`Button pressed: ${buttonName} (${(e.detail.value * 100).toFixed(0)}%)`);
+        });
+
+        // Initial update
+        updateDisplay();
+        setInterval(updateDisplay, 1000);
+
+        log('Controller test ready. Connect a controller and press any button.');
+    </script>
+</body>
+
+</html>

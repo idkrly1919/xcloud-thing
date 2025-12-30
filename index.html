@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xbox Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="xbox-logo-anim">
+                <div class="sphere"></div>
+                <div class="x-shape"></div>
+            </div>
+            <h1>Xbox Cloud Gaming</h1>
+            <p class="login-subtitle">Connect your controller and play</p>
+            <div class="login-actions">
+                <button id="loginBtn" class="login-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M1 1h9v9H1zM11 1h9v9h-9zM1 11h9v9H1zM11 11h9v9h-9z" />
+                    </svg>
+                    Sign in with Microsoft
+                </button>
+            </div>
+            <div id="loginError" class="login-error"></div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Background -->
+        <div class="dashboard-bg"></div>
+
+        <!-- Top Status Bar -->
+        <header class="top-bar">
+            <!-- Left: Profile -->
+            <div class="profile-section">
+                <div class="profile-pic-container">
+                    <img id="profileAvatar"
+                        src="https://images.unsplash.com/photo-1542358935821-e4e9f3f3c15d?w=100&h=100&fit=crop"
+                        alt="Profile" class="profile-pic">
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="profile-details">
+                    <div class="gamertag-row">
+                        <span id="gamertag" class="gamertag">Player</span>
+                        <span class="ultimate-badge">ULTIMATE</span>
+                    </div>
+                    <div class="gamerscore">
+                        <span class="gs-icon">G</span> <span id="gamerscore">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Icons -->
+            <div class="system-icons">
+                <button class="sys-icon active" title="My Games & Apps">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm0 6h4v-4h-4v4zm0 6h4v-4h-4v4z" />
+                    </svg>
+                </button>
+                <button class="sys-icon" title="Store">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5-2.01-4.5-4.5V9H11v-.5c0 2.49-2.01 4.5-4.5 4.5S2 10.99 2 8.5V22h20V8.5c0 2.49-2.01 4.5-4.5 4.5z" />
+                    </svg>
+                </button>
+                <button class="sys-icon" title="Game Pass">
+                    <div class="gp-icon">GAME<br>PASS</div>
+                </button>
+                <button class="sys-icon" title="Search">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                    </svg>
+                </button>
+                <button class="sys-icon" title="Settings" id="settingsBtn">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Right: Status -->
+            <div class="system-status">
+                <span class="mic-icon muted">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                        <path
+                            d="M19 10v1c0 3.07-1.63 5.64-4.5 7.43V22h-6v-3.57C5.63 16.64 4 14.07 4 11v-1h2v1c0 3.31 2.69 6 6 6s6-2.69 6-6v-1h2z" />
+                        <line x1="2" y1="2" x2="22" y2="22" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </span>
+                <span class="battery-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="24">
+                        <path
+                            d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z" />
+                    </svg>
+                </span>
+                <span id="currentTime" class="clock">00:00</span>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-grid">
+            <!-- Row 1: Recent Games (Small Icon Tiles) -->
+            <section class="recent-row">
+                <!-- 1: Cult of the Lamb -->
+                <div class="game-card small" data-title="Cult of the Lamb">
+                    <img src="https://images.unsplash.com/photo-1627855365319-33ddf6dc73a2?w=400&h=400&fit=crop"
+                        alt="Cult of the Lamb">
+                    <div class="game-overlay"></div>
+                </div>
+
+                <!-- 2: Age of Wonders 4 -->
+                <div class="game-card small" data-title="Age of Wonders 4">
+                    <img src="https://images.unsplash.com/photo-1605901309584-818e25960b8f?w=400&h=400&fit=crop"
+                        alt="Age of Wonders 4">
+                </div>
+
+                <!-- 3: My Games & Apps (Red) -->
+                <div class="system-card red" onclick="showLibrary()">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="32">
+                        <path
+                            d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                    </svg>
+                </div>
+
+                <!-- 4: Suggestion (Red Burst) -->
+                <div class="system-card red-gradient">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="32">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" />
+                        <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="2"
+                            stroke-dasharray="4 4" />
+                        <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"
+                            stroke-dasharray="4 4" transform="rotate(45 12 12)" />
+                        <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"
+                            stroke-dasharray="4 4" transform="rotate(-45 12 12)" />
+                    </svg>
+                </div>
+
+                <!-- 5: Overwatch 2 -->
+                <div class="game-card small" data-title="Overwatch 2">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=400&fit=crop"
+                        alt="Overwatch 2">
+                </div>
+
+                <!-- 6: Rewards (Gold Medal) -->
+                <div class="system-card brown">
+                    <div class="medal-icon">🥇</div>
+                </div>
+
+                <!-- 7: Persona 5 Royal -->
+                <div class="game-card small" data-title="Persona 5 Royal">
+                    <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=400&h=400&fit=crop"
+                        alt="Persona 5 Royal">
+                </div>
+
+                <!-- 8: Game 8 -->
+                <div class="game-card small" data-title="Ravenlok">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&h=400&fit=crop"
+                        alt="Ravenlok">
+                </div>
+
+                <!-- 9: Stranded: Alien Dawn -->
+                <div class="game-card small" data-title="Stranded: Alien Dawn">
+                    <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=400&h=400&fit=crop"
+                        alt="Stranded">
+                </div>
+            </section>
+
+            <!-- Row 2: Larger Tiles -->
+            <section class="browse-row">
+                <!-- Browse Your Games Selection -->
+                <div class="feature-card dark" onclick="showLibrary()">
+                    <div class="bg-overlay"></div>
+                    <div class="content">
+                        <div class="controller-icon-lg">🎮</div>
+                        <h3>Browse your games</h3>
+                    </div>
+                </div>
+
+                <!-- Dead Island 2 -->
+                <div class="feature-card game-bg"
+                    style="background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=600&h=350&fit=crop')">
+                    <div class="content footer">
+                        <h3>Dead Island 2</h3>
+                        <p>Now available</p>
+                    </div>
+                </div>
+
+                <!-- Games under 1GB (Game Pass) -->
+                <div class="feature-card gp-gradient">
+                    <div class="content">
+                        <div class="gp-tag"><span class="xbox-logo-sm"></span> GAME PASS</div>
+                        <div class="storage-visual">
+                            <div class="line"></div>
+                            <div class="size-text">1GB</div>
+                        </div>
+                        <h3>Games under 1GB</h3>
+                        <p>Play now</p>
+                    </div>
+                </div>
+
+                <!-- Homestead Arcana -->
+                <div class="feature-card game-bg"
+                    style="background-image: url('https://images.unsplash.com/photo-1472396961693-142e6e269027?w=600&h=350&fit=crop')">
+                    <div class="content footer">
+                        <h3>Homestead Arcana</h3>
+                        <p>Wield nature's magic</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Settings Panel (Same as before) -->
+    <div id="settingsPanel" class="settings-panel hidden">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h2>Settings</h2>
+                <button class="close-btn" id="closeSettings">×</button>
+            </div>
+            <div class="settings-body">
+                <div class="setting-item">
+                    <label>Stream Quality</label>
+                    <select id="qualitySelect">
+                        <option value="auto">Automatic</option>
+                        <option value="1080p">1080p</option>
+                        <option value="720p">720p</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Controller Vibration</label>
+                    <input type="checkbox" id="vibrationToggle" checked>
+                </div>
+                <!-- Removed Demo Button from Settings -->
+                <button class="logout-btn" id="logoutBtn">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://alcdn.msauth.net/browser/2.38.1/js/msal-browser.min.js"></script>
+    <script src="game-data.js"></script>
+    <script src="controller.js"></script>
+    <script src="auth.js"></script>
+    <script src="ui.js"></script>
+</body>
+
+</html>
